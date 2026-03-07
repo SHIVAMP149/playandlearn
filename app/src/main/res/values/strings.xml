@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Play &amp; Learn</string>
     <string name="tagline">Learning is Fun! 🌟</string>
+    <string name="subtitle">Learn. Play. Grow! 🌟</string>
 
     <!-- Home Screen -->
     <string name="welcome_message">Hello, Friend! 👋</string>
@@ -13,23 +14,36 @@
     <string name="take_quiz">Take a Quiz!</string>
     <string name="my_progress">My Progress</string>
     <string name="logout">Logout</string>
+    <string name="greeting_morning">Good Morning! ☀️</string>
+    <string name="greeting_afternoon">Good Afternoon! 🌤️</string>
+    <string name="greeting_evening">Good Evening! 🌙</string>
 
     <!-- Login Screen -->
     <string name="login">Login</string>
     <string name="signup">Sign Up</string>
     <string name="email_hint">Enter your email 📧</string>
     <string name="password_hint">Enter your password 🔒</string>
+    <string name="welcome_back">Welcome Back! 👋</string>
+    <string name="create_account">Create Account ✨</string>
 
     <!-- Quiz Screen -->
     <string name="correct_answer">✅ Correct! Great job!</string>
     <string name="wrong_answer">❌ Not quite! Try again!</string>
+    <string name="score_label">⭐ Score: </string>
+    <string name="streak_label">🔥 %d in a row!</string>
 
     <!-- Result Screen -->
     <string name="quiz_complete">Quiz Complete! 🎉</string>
     <string name="try_again">Try Again 🔄</string>
     <string name="go_home">Go Home 🏠</string>
+    <string name="msg_perfect">PERFECT! You\'re a SUPERSTAR! 🏆🎉</string>
+    <string name="msg_great">Great job! You\'re doing amazing! 🌟</string>
+    <string name="msg_good">Good effort! Practice makes perfect! 📚</string>
+    <string name="msg_keep_trying">Keep trying! You\'ll get better! 💪</string>
 
     <!-- Common -->
     <string name="back">←</string>
     <string name="tap_to_hear">Tap on each item to hear its name! 🔊</string>
+    <string name="showing_items">Showing %d items</string>
+    <string name="tap_hint">Tap to listen! 🔊</string>
 </resources>
