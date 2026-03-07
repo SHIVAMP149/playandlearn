@@ -2,7 +2,9 @@ package com.playandlearn.kids.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import androidx.recyclerview.widget.RecyclerView
+import com.playandlearn.kids.R
 import com.playandlearn.kids.databinding.ItemLearningBinding
 import com.playandlearn.kids.models.LearningItem
 
@@ -20,7 +22,11 @@ class LearningItemAdapter(
             if (item.backgroundColor != 0) {
                 binding.cardItem.setCardBackgroundColor(item.backgroundColor)
             }
-            binding.root.setOnClickListener { onItemClick(item) }
+            binding.root.setOnClickListener {
+                val bounceAnim = AnimationUtils.loadAnimation(binding.root.context, R.anim.bounce)
+                binding.root.startAnimation(bounceAnim)
+                onItemClick(item)
+            }
         }
     }
 

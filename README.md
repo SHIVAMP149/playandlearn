@@ -1,6 +1,6 @@
 # 🎓 Play and Learn for Kids
 
-An educational Android application designed for children aged 3–8 years. Children learn **alphabets, numbers, colors, and animals** through images, sounds, and interactive quizzes.
+An educational Android application designed for children aged 3–8 years. Children learn **alphabets, numbers, colors, and animals** through images, sounds, and interactive quizzes — now with rich animations, smooth transitions, and engaging new features!
 
 ---
 
@@ -18,10 +18,50 @@ An educational Android application designed for children aged 3–8 years. Child
 - 🔢 **Numbers Learning** — 1-20 with sounds
 - 🎨 **Colors Learning** — Color swatches with names
 - 🐾 **Animals Learning** — 16 animals with sounds
-- 🎯 **Quiz Module** — 10 random multiple-choice questions, instant feedback
-- 🏆 **Result Screen** — Score display with star rating
-- 📊 **Progress Screen** — Firebase-backed learning progress and quiz scores
+- 🎯 **Quiz Module** — 10 random multiple-choice questions, instant feedback, streak counter
+- 🏆 **Result Screen** — Score display with star rating, confetti celebration, count-up animations
+- 📊 **Progress Screen** — Firebase-backed learning progress, animated progress bars, and quiz scores
 - 🔐 **Login / Signup** — Firebase Authentication
+- 🎬 **Smooth Animations** — Slide, fade, bounce, zoom, shake, and pulse animations throughout
+- 🌈 **Vibrant Color Palette** — Gradient backgrounds, pastel and vibrant color variants
+- ⏰ **Daily Greeting** — Time-aware greeting (Good Morning/Afternoon/Evening) on the home screen
+- 🔊 **Sound Effects** — Cheerful tones for correct/incorrect answers and button taps
+- 🎉 **Confetti View** — Animated confetti particles for high scores on the result screen
+
+---
+
+---
+
+## 🎬 Animation Features
+
+### Activity Transitions
+All screen navigations use smooth slide transitions:
+- **Forward navigation**: slide in from right + slide out to left
+- **Back navigation**: slide in from left + slide out to right
+- **Splash → Home**: fade transition
+
+### Animation Library (`res/anim/`)
+| Animation | Description | Usage |
+|-----------|-------------|-------|
+| `slide_in_right` / `slide_out_left` | Forward navigation | All activity starts |
+| `slide_in_left` / `slide_out_right` | Back navigation | All finish() calls |
+| `fade_in` / `fade_out` | Opacity transitions | Text reveals, splash |
+| `bounce` | Overshoot spring effect | Card taps, button taps |
+| `scale_up` | Scale from 0.8→1.0 with overshoot | RecyclerView items |
+| `zoom_in` / `zoom_out` | Scale from center | Logo/mascot entrance |
+| `shake` | Oscillating translate | Wrong answer feedback |
+| `pulse` | Scale 1.0→1.2→1.0 | Correct answer feedback |
+| `slide_up` | Slide from bottom | Form fields, buttons |
+| `rotate_star` | 0→360° rotation + scale | Result stars |
+
+### Screen-Specific Animations
+- **Splash**: Logo zooms in → title slides up → subtitle fades in (staggered)
+- **Login**: Mascot zooms in → title/fields/button slide up sequentially
+- **Home**: Greeting fades → cards scale up staggered (120ms delay each) → buttons slide up
+- **Learning Screens**: Header slides up → RecyclerView items cascade in with `LayoutAnimationController`
+- **Quiz**: Emoji bounces per question → options fade in staggered → correct=pulse, wrong=shake → progress bar animates via `ObjectAnimator`
+- **Result**: Title zooms → stars rotate in → score counts up (0→final) via `ValueAnimator` → message fades → confetti starts for 70%+ scores
+- **Progress**: Cards alternate slide-in from left/right → progress bars animate from 0 to value
 
 ---
 
@@ -54,6 +94,8 @@ app/src/main/java/com/playandlearn/kids/
 ├── ResultActivity.kt
 ├── ProgressActivity.kt
 ├── FirebaseHelper.kt
+├── SoundHelper.kt          ← NEW: ToneGenerator-based sound effects
+├── ConfettiView.kt         ← NEW: Canvas-drawn falling confetti particles
 ├── adapters/
 │   └── LearningItemAdapter.kt
 └── models/

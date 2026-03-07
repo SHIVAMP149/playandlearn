@@ -1,10 +1,12 @@
 package com.playandlearn.kids
 
+import android.animation.ObjectAnimator
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.animation.AnimationUtils
 import androidx.appcompat.app.AppCompatActivity
 import com.playandlearn.kids.databinding.ActivityQuizBinding
 import com.playandlearn.kids.models.QuizQuestion
@@ -14,6 +16,7 @@ class QuizActivity : AppCompatActivity() {
     private lateinit var binding: ActivityQuizBinding
     private var currentQuestionIndex = 0
     private var score = 0
+    private var streak = 0
     private var answered = false
 
     private val allQuestions = listOf(
@@ -43,7 +46,10 @@ class QuizActivity : AppCompatActivity() {
         binding = ActivityQuizBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.btnBack.setOnClickListener { finish() }
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
 
         showQuestion()
     }
@@ -53,15 +59,29 @@ class QuizActivity : AppCompatActivity() {
         val question = allQuestions[currentQuestionIndex]
 
         binding.tvQuestionNumber.text = "Question ${currentQuestionIndex + 1} / ${allQuestions.size}"
+        binding.tvScore.text = "⭐ Score: $score"
         binding.tvQuestion.text = question.question
         binding.tvEmoji.text = question.emoji
-        binding.progressBar.progress = ((currentQuestionIndex.toFloat() / allQuestions.size) * 100).toInt()
+
+        val bounceAnim = AnimationUtils.loadAnimation(this, R.anim.bounce)
+        binding.tvEmoji.startAnimation(bounceAnim)
+
+        val slideIn = AnimationUtils.loadAnimation(this, R.anim.slide_in_right)
+        binding.tvQuestion.startAnimation(slideIn)
+
+        val targetProgress = ((currentQuestionIndex.toFloat() / allQuestions.size) * 100).toInt()
+        ObjectAnimator.ofInt(binding.progressBar, "progress", binding.progressBar.progress, targetProgress).apply {
+            duration = 500
+            start()
+        }
 
         optionButtons.forEachIndexed { index, button ->
             button.text = question.options[index]
             button.setBackgroundColor(Color.parseColor("#6C63FF"))
             button.setTextColor(Color.WHITE)
             button.isEnabled = true
+            button.alpha = 0f
+            button.animate().alpha(1f).setStartDelay((index * 100 + 200).toLong()).setDuration(300).start()
             button.setOnClickListener { checkAnswer(index, question.correctAnswerIndex) }
         }
     }
@@ -74,12 +94,28 @@ class QuizActivity : AppCompatActivity() {
 
         if (selectedIndex == correctIndex) {
             score++
+            streak++
             optionButtons[selectedIndex].setBackgroundColor(Color.parseColor("#4CAF50"))
+            val pulseAnim = AnimationUtils.loadAnimation(this, R.anim.pulse)
+            optionButtons[selectedIndex].startAnimation(pulseAnim)
             binding.tvFeedback.text = "✅ Correct! Great job!"
             binding.tvFeedback.setTextColor(Color.parseColor("#4CAF50"))
+            if (streak >= 2) {
+                binding.tvStreak.text = getString(R.string.streak_label, streak)
+                binding.tvStreak.visibility = android.view.View.VISIBLE
+                val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up)
+                binding.tvStreak.startAnimation(scaleUp)
+            }
+            val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up)
+            binding.tvScore.startAnimation(scaleUp)
+            binding.tvScore.text = "⭐ Score: $score"
         } else {
+            streak = 0
+            binding.tvStreak.visibility = android.view.View.GONE
             optionButtons[selectedIndex].setBackgroundColor(Color.parseColor("#F44336"))
             optionButtons[correctIndex].setBackgroundColor(Color.parseColor("#4CAF50"))
+            val shakeAnim = AnimationUtils.loadAnimation(this, R.anim.shake)
+            optionButtons[selectedIndex].startAnimation(shakeAnim)
             binding.tvFeedback.text = "❌ Not quite! The answer is: ${allQuestions[currentQuestionIndex].options[correctIndex]}"
             binding.tvFeedback.setTextColor(Color.parseColor("#F44336"))
         }
@@ -100,6 +136,12 @@ class QuizActivity : AppCompatActivity() {
         intent.putExtra("SCORE", score)
         intent.putExtra("TOTAL", allQuestions.size)
         startActivity(intent)
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
         finish()
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
     }
 }
