@@ -4,7 +4,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.media.ToneGenerator
 
-class SoundHelper(private val context: Context) {
+class SoundHelper(context: Context) {
 
     private var toneGenerator: ToneGenerator? = null
 

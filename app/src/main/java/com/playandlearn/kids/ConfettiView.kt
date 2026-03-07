@@ -6,8 +6,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlin.random.Random
 
 class ConfettiView @JvmOverloads constructor(
@@ -19,6 +17,25 @@ class ConfettiView @JvmOverloads constructor(
     private val particles = mutableListOf<Particle>()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var isRunning = false
+
+    private val animationRunnable: Runnable = object : Runnable {
+        override fun run() {
+            if (!isRunning) return
+            particles.forEach { p ->
+                p.x += p.speedX
+                p.y += p.speedY
+                p.rotation += p.rotationSpeed
+                p.speedY += 0.08f
+                if (p.y > height + p.size) {
+                    p.y = -p.size
+                    p.x = Random.nextFloat() * width
+                    p.speedY = Random.nextFloat() * 2f + 1f
+                }
+            }
+            invalidate()
+            postDelayed(this, 16L)
+        }
+    }
     private val colors = intArrayOf(
         Color.parseColor("#FF6584"),
         Color.parseColor("#FFD166"),
@@ -49,6 +66,7 @@ class ConfettiView @JvmOverloads constructor(
 
     fun stop() {
         isRunning = false
+        removeCallbacks(animationRunnable)
         particles.clear()
         invalidate()
     }
@@ -69,26 +87,7 @@ class ConfettiView @JvmOverloads constructor(
                 )
             )
         }
-        animateParticles()
-    }
-
-    private fun animateParticles() {
-        if (!isRunning) return
-        postDelayed({
-            particles.forEach { p ->
-                p.x += p.speedX
-                p.y += p.speedY
-                p.rotation += p.rotationSpeed
-                p.speedY += 0.08f
-                if (p.y > height + p.size) {
-                    p.y = -p.size
-                    p.x = Random.nextFloat() * width
-                    p.speedY = Random.nextFloat() * 2f + 1f
-                }
-            }
-            invalidate()
-            animateParticles()
-        }, 16L)
+        postDelayed(animationRunnable, 16L)
     }
 
     override fun onDraw(canvas: Canvas) {
