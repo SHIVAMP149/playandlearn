@@ -13,15 +13,30 @@
         android:orientation="horizontal"
         android:paddingTop="16dp">
 
-        <TextView
-            android:id="@+id/tvWelcome"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Hello, Friend! 👋"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Good Morning! ☀️"
+                android:textColor="#E0E0E0"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvUserName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hello, Friend! 👋"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/btnLogout"
@@ -63,7 +78,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FF6584"
+                android:background="@drawable/gradient_card_alphabet"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="16dp">
@@ -97,7 +112,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#43B1F2"
+                android:background="@drawable/gradient_card_numbers"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="16dp">
@@ -131,7 +146,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FFD166"
+                android:background="@drawable/gradient_card_colors"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="16dp">
@@ -165,7 +180,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#06D6A0"
+                android:background="@drawable/gradient_card_animals"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="16dp">
@@ -194,7 +209,7 @@
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/rounded_button"
+        android:background="@drawable/rounded_button_primary"
         android:text="🎯 Take a Quiz!"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
@@ -205,9 +220,9 @@
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:layout_marginTop="8dp"
-        android:background="@drawable/rounded_button"
+        android:background="@drawable/rounded_button_secondary"
         android:text="📊 My Progress"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/primary"
         android:textSize="20sp"
         android:textStyle="bold" />
 

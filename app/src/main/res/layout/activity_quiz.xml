@@ -17,21 +17,32 @@
             android:id="@+id/btnBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/circle_background"
             android:text="←"
             android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/tvQuestionNumber"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:gravity="center"
             android:text="Question 1 / 10"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_card"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="⭐ Score: 0"
+            android:textColor="@color/primary"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
     </LinearLayout>
@@ -41,10 +52,11 @@
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="12dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:max="100"
-        android:progress="10"
-        android:progressTint="#FFD700" />
+        android:progress="0"
+        android:progressTint="#FFD166"
+        android:progressBackgroundTint="#40FFFFFF" />
 
     <TextView
         android:id="@+id/tvEmoji"
@@ -53,66 +65,82 @@
         android:layout_marginTop="24dp"
         android:gravity="center"
         android:text="🎯"
-        android:textSize="64sp" />
+        android:textSize="72sp" />
 
     <TextView
         android:id="@+id/tvQuestion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:background="@drawable/rounded_card"
         android:gravity="center"
-        android:padding="16dp"
-        android:text="Question text here?"
-        android:textColor="#333333"
+        android:text="Question text here"
+        android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStreak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/rounded_button"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp"
+        android:text="🔥 3 in a row!"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="24dp"
         android:orientation="vertical">
 
         <Button
             android:id="@+id/btnOption1"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="60dp"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/rounded_button"
-            android:text="Option A"
+            android:background="@drawable/rounded_button_primary"
+            android:text="Option 1"
             android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnOption2"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="60dp"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/rounded_button"
-            android:text="Option B"
+            android:background="@drawable/rounded_button_primary"
+            android:text="Option 2"
             android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnOption3"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="60dp"
             android:layout_marginBottom="10dp"
-            android:background="@drawable/rounded_button"
-            android:text="Option C"
+            android:background="@drawable/rounded_button_primary"
+            android:text="Option 3"
             android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/btnOption4"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/rounded_button"
-            android:text="Option D"
+            android:layout_height="60dp"
+            android:background="@drawable/rounded_button_primary"
+            android:text="Option 4"
             android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
@@ -120,10 +148,10 @@
         android:id="@+id/tvFeedback"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:gravity="center"
-        android:padding="8dp"
         android:text=""
-        android:textSize="20sp"
+        android:textSize="18sp"
         android:textStyle="bold" />
 
 </LinearLayout>
