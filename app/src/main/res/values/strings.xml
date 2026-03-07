@@ -46,4 +46,17 @@
     <string name="tap_to_hear">Tap on each item to hear its name! 🔊</string>
     <string name="showing_items">Showing %d items</string>
     <string name="tap_hint">Tap to listen! 🔊</string>
+
+    <!-- Flashcard Navigation -->
+    <string name="tap_card_hint">Tap the card to hear it! 🔊</string>
+    <string name="progress_counter">%1$d of %2$d</string>
+    <string name="btn_previous">◀ Back</string>
+    <string name="btn_next">Next ▶</string>
+    <string name="btn_finish">Finish ✅</string>
+    <string name="encourage_great">Great job! Keep going! 🌟</string>
+    <string name="encourage_awesome">Awesome! You\'re learning fast! 🚀</string>
+    <string name="encourage_amazing">Amazing! You\'re a star! ⭐</string>
+    <string name="encourage_fantastic">Fantastic work! 🎉</string>
+    <string name="encourage_wonderful">Wonderful! Almost there! 💪</string>
+    <string name="all_done">🎉 You learned them all! Great job! 🏆</string>
 </resources>
