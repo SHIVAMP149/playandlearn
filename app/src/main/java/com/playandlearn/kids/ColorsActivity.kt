@@ -18,6 +18,13 @@ class ColorsActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var tts: TextToSpeech
     private var currentIndex = 0
 
+    companion object {
+        private const val RED_LUMINANCE_WEIGHT = 0.299
+        private const val GREEN_LUMINANCE_WEIGHT = 0.587
+        private const val BLUE_LUMINANCE_WEIGHT = 0.114
+        private const val BRIGHTNESS_THRESHOLD = 150
+    }
+
     private val encouragements by lazy {
         listOf(
             getString(R.string.encourage_great),
@@ -87,10 +94,10 @@ class ColorsActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         if (item.backgroundColor != 0) {
             binding.cardItem.setCardBackgroundColor(item.backgroundColor)
-            val brightness = Color.red(item.backgroundColor) * 0.299 +
-                    Color.green(item.backgroundColor) * 0.587 +
-                    Color.blue(item.backgroundColor) * 0.114
-            val textColor = if (brightness > 150) Color.parseColor("#212121") else Color.WHITE
+            val brightness = Color.red(item.backgroundColor) * RED_LUMINANCE_WEIGHT +
+                    Color.green(item.backgroundColor) * GREEN_LUMINANCE_WEIGHT +
+                    Color.blue(item.backgroundColor) * BLUE_LUMINANCE_WEIGHT
+            val textColor = if (brightness > BRIGHTNESS_THRESHOLD) Color.parseColor("#212121") else Color.WHITE
             binding.tvItemName.setTextColor(textColor)
             binding.tvEncouragement.setTextColor(textColor)
         }
