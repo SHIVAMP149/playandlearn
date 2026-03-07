@@ -16,7 +16,7 @@ class LearningItemAdapter(
     inner class ViewHolder(private val binding: ItemLearningBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: LearningItem, position: Int) {
+        fun bind(item: LearningItem) {
             binding.tvEmoji.text = item.emoji
             binding.tvName.text = item.name
             if (item.backgroundColor != 0) {
@@ -38,7 +38,7 @@ class LearningItemAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(items[position], position)
+        holder.bind(items[position])
     }
 
     override fun getItemCount(): Int = items.size

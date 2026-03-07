@@ -81,9 +81,9 @@ class HomeActivity : AppCompatActivity() {
     private fun getDailyGreeting(): String {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         return when {
-            hour < 12 -> "Good Morning! ☀️"
-            hour < 17 -> "Good Afternoon! 🌤️"
-            else -> "Good Evening! 🌙"
+            hour < 12 -> getString(R.string.greeting_morning)
+            hour < 17 -> getString(R.string.greeting_afternoon)
+            else -> getString(R.string.greeting_evening)
         }
     }
 
