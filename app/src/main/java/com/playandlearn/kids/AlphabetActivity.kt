@@ -1,7 +1,11 @@
 package com.playandlearn.kids
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.view.animation.AnimationUtils
+import android.view.animation.LayoutAnimationController
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -51,13 +55,25 @@ class AlphabetActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
         tts = TextToSpeech(this, this)
 
-        binding.btnBack.setOnClickListener { finish() }
+        val slideDown = AnimationUtils.loadAnimation(this, R.anim.slide_up)
+        binding.tvHeader.startAnimation(slideDown)
+
+        binding.tvItemCount.text = getString(R.string.showing_items, alphabetItems.size)
+
+        binding.btnBack.setOnClickListener {
+            finish()
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        }
 
         val adapter = LearningItemAdapter(alphabetItems) { item ->
             speak(item.description)
         }
         binding.recyclerView.layoutManager = GridLayoutManager(this, 2)
         binding.recyclerView.adapter = adapter
+
+        val animation = AnimationUtils.loadAnimation(this, R.anim.scale_up)
+        val controller = LayoutAnimationController(animation, 0.15f)
+        binding.recyclerView.layoutAnimation = controller
 
         FirebaseHelper.getInstance().saveProgress("alphabets", true)
     }
