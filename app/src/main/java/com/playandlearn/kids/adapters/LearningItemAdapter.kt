@@ -23,8 +23,8 @@ class LearningItemAdapter(
                 binding.cardItem.setCardBackgroundColor(item.backgroundColor)
             }
             binding.root.setOnClickListener {
-                val pulseAnim = AnimationUtils.loadAnimation(binding.root.context, R.anim.bounce)
-                binding.root.startAnimation(pulseAnim)
+                val bounceAnim = AnimationUtils.loadAnimation(binding.root.context, R.anim.bounce)
+                binding.root.startAnimation(bounceAnim)
                 onItemClick(item)
             }
         }

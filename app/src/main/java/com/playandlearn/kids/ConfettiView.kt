@@ -14,6 +14,10 @@ class ConfettiView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
+    companion object {
+        private const val PARTICLE_COUNT = 60
+    }
+
     private val particles = mutableListOf<Particle>()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var isRunning = false
@@ -73,7 +77,7 @@ class ConfettiView @JvmOverloads constructor(
 
     private fun initParticles() {
         if (width == 0 || height == 0) return
-        repeat(60) {
+        repeat(PARTICLE_COUNT) {
             particles.add(
                 Particle(
                     x = Random.nextFloat() * width,

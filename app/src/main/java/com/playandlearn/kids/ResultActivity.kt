@@ -34,9 +34,9 @@ class ResultActivity : AppCompatActivity() {
         }
 
         val message = when {
-            percentage >= 81 -> getString(R.string.msg_perfect)
-            percentage >= 61 -> getString(R.string.msg_great)
-            percentage >= 31 -> getString(R.string.msg_good)
+            percentage >= 90 -> getString(R.string.msg_perfect)
+            percentage >= 70 -> getString(R.string.msg_great)
+            percentage >= 50 -> getString(R.string.msg_good)
             else -> getString(R.string.msg_keep_trying)
         }
 

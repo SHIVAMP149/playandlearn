@@ -1,8 +1,6 @@
 package com.playandlearn.kids
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.view.animation.AnimationUtils
 import android.view.animation.LayoutAnimationController
