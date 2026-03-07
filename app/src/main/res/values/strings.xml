@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Play &amp; Learn</string>
+    <string name="tagline">Learning is Fun! 🌟</string>
+
+    <!-- Home Screen -->
+    <string name="welcome_message">Hello, Friend! 👋</string>
+    <string name="choose_category">What do you want to learn today?</string>
+    <string name="alphabets">Alphabets</string>
+    <string name="numbers">Numbers</string>
+    <string name="colors">Colors</string>
+    <string name="animals">Animals</string>
+    <string name="take_quiz">Take a Quiz!</string>
+    <string name="my_progress">My Progress</string>
+    <string name="logout">Logout</string>
+
+    <!-- Login Screen -->
+    <string name="login">Login</string>
+    <string name="signup">Sign Up</string>
+    <string name="email_hint">Enter your email 📧</string>
+    <string name="password_hint">Enter your password 🔒</string>
+
+    <!-- Quiz Screen -->
+    <string name="correct_answer">✅ Correct! Great job!</string>
+    <string name="wrong_answer">❌ Not quite! Try again!</string>
+
+    <!-- Result Screen -->
+    <string name="quiz_complete">Quiz Complete! 🎉</string>
+    <string name="try_again">Try Again 🔄</string>
+    <string name="go_home">Go Home 🏠</string>
+
+    <!-- Common -->
+    <string name="back">←</string>
+    <string name="tap_to_hear">Tap on each item to hear its name! 🔊</string>
+</resources>
