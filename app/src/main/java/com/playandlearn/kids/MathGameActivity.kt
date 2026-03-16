@@ -131,11 +131,11 @@ class MathGameActivity : AppCompatActivity() {
             if (streak >= 2) {
                 binding.tvStreak.text = getString(R.string.math_streak, streak)
                 binding.tvStreak.visibility = android.view.View.VISIBLE
-                val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up)
-                binding.tvStreak.startAnimation(scaleUp)
+                val streakAnim = AnimationUtils.loadAnimation(this, R.anim.scale_up)
+                binding.tvStreak.startAnimation(streakAnim)
             }
-            val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up)
-            binding.tvScore.startAnimation(scaleUp)
+            val scoreAnim = AnimationUtils.loadAnimation(this, R.anim.scale_up)
+            binding.tvScore.startAnimation(scoreAnim)
             binding.tvScore.text = "⭐ Score: $score"
         } else {
             streak = 0

@@ -78,15 +78,18 @@ class DailyChallengeActivity : AppCompatActivity() {
             val num1 = Random.nextInt(1, 8)
             val num2 = Random.nextInt(1, 5)
             val sum = num1 + num2
-            val options = mutableSetOf(sum)
-            while (options.size < 4) {
-                options.add(Random.nextInt(2, 15))
+            val wrongOptions = mutableSetOf<Int>()
+            while (wrongOptions.size < 3) {
+                val wrong = Random.nextInt(2, 15)
+                if (wrong != sum) wrongOptions.add(wrong)
             }
+            val allOptions = (wrongOptions + sum).shuffled()
+            val correctIndex = allOptions.indexOf(sum)
             allPossibleQuestions.add(
                 QuizQuestion(
                     "What is $num1 + $num2?",
-                    options.shuffled().map { it.toString() },
-                    options.shuffled().indexOf(sum),
+                    allOptions.map { it.toString() },
+                    correctIndex,
                     "math",
                     "🔢"
                 )

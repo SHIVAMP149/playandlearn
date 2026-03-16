@@ -48,10 +48,9 @@
     <color name="math_color">#FF9F1C</color>
     <color name="daily_color">#00BCD4</color>
 
-    <!-- Category Colors (new) -->
+    <!-- Category Colors (used in Progress bars) -->
     <color name="color_shapes">#9C27B0</color>
     <color name="color_math">#FF9F1C</color>
-    <color name="color_daily">#00BCD4</color>
 
     <!-- Status Colors -->
     <color name="success_color">#4CAF50</color>
