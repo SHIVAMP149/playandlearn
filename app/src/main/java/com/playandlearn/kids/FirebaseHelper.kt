@@ -49,6 +49,50 @@ class FirebaseHelper private constructor() {
         progressRef.setValue(completed)
     }
 
+    fun saveTotalStars(stars: Int) {
+        val userId = getCurrentUserId() ?: return
+        val starsRef = database.getReference("progress/$userId/totalStars")
+        starsRef.setValue(stars)
+    }
+
+    fun addStars(starsToAdd: Int) {
+        val userId = getCurrentUserId() ?: return
+        val starsRef = database.getReference("progress/$userId/totalStars")
+        starsRef.addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val currentStars = snapshot.getValue(Int::class.java) ?: 0
+                starsRef.setValue(currentStars + starsToAdd)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Silently handle error
+            }
+        })
+    }
+
+    fun saveDailyChallengeCompleted(date: String) {
+        val userId = getCurrentUserId() ?: return
+        val dailyRef = database.getReference("progress/$userId")
+        dailyRef.child("dailyChallengeCompleted").setValue(true)
+        dailyRef.child("lastDailyChallengeDate").setValue(date)
+    }
+
+    fun getDailyChallengeStatus(callback: (Boolean, String) -> Unit) {
+        val userId = getCurrentUserId() ?: run { callback(false, ""); return }
+        val dailyRef = database.getReference("progress/$userId")
+        dailyRef.addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val completed = snapshot.child("dailyChallengeCompleted").getValue(Boolean::class.java) ?: false
+                val date = snapshot.child("lastDailyChallengeDate").getValue(String::class.java) ?: ""
+                callback(completed, date)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                callback(false, "")
+            }
+        })
+    }
+
     fun getQuizScores(callback: (QuizScore?) -> Unit) {
         val userId = getCurrentUserId() ?: run { callback(null); return }
         val scoresRef = database.getReference("quiz_scores/$userId")
@@ -58,7 +102,9 @@ class FirebaseHelper private constructor() {
                 val numbersQuiz = snapshot.child("numbersQuiz").getValue(Int::class.java) ?: 0
                 val animalsQuiz = snapshot.child("animalsQuiz").getValue(Int::class.java) ?: 0
                 val colorsQuiz = snapshot.child("colorsQuiz").getValue(Int::class.java) ?: 0
-                callback(QuizScore(alphabetQuiz, numbersQuiz, animalsQuiz, colorsQuiz))
+                val mathQuiz = snapshot.child("mathQuiz").getValue(Int::class.java) ?: 0
+                val dailyChallenge = snapshot.child("dailyChallenge").getValue(Int::class.java) ?: 0
+                callback(QuizScore(alphabetQuiz, numbersQuiz, animalsQuiz, colorsQuiz, mathQuiz, dailyChallenge))
             }
 
             override fun onCancelled(error: DatabaseError) {
@@ -76,7 +122,12 @@ class FirebaseHelper private constructor() {
                 val numbers = snapshot.child("numbersCompleted").getValue(Boolean::class.java) ?: false
                 val animals = snapshot.child("animalsCompleted").getValue(Boolean::class.java) ?: false
                 val colors = snapshot.child("colorsCompleted").getValue(Boolean::class.java) ?: false
-                callback(UserProgress(alphabets, numbers, animals, colors))
+                val shapes = snapshot.child("shapesCompleted").getValue(Boolean::class.java) ?: false
+                val math = snapshot.child("mathCompleted").getValue(Boolean::class.java) ?: false
+                val totalStars = snapshot.child("totalStars").getValue(Int::class.java) ?: 0
+                val dailyCompleted = snapshot.child("dailyChallengeCompleted").getValue(Boolean::class.java) ?: false
+                val lastDailyDate = snapshot.child("lastDailyChallengeDate").getValue(String::class.java) ?: ""
+                callback(UserProgress(alphabets, numbers, animals, colors, shapes, math, totalStars, dailyCompleted, lastDailyDate))
             }
 
             override fun onCancelled(error: DatabaseError) {

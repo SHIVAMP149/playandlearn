@@ -42,6 +42,12 @@ class ProgressActivity : AppCompatActivity() {
         Handler(Looper.getMainLooper()).postDelayed({
             binding.cardAnimalsProgress.startAnimation(slideInRight)
         }, 450)
+        Handler(Looper.getMainLooper()).postDelayed({
+            binding.cardShapesProgress.startAnimation(slideInLeft)
+        }, 600)
+        Handler(Looper.getMainLooper()).postDelayed({
+            binding.cardMathProgress.startAnimation(slideInRight)
+        }, 750)
     }
 
     private fun loadProgress() {
@@ -51,11 +57,17 @@ class ProgressActivity : AppCompatActivity() {
                 binding.tvNumbersStatus.text = if (progress.numbersCompleted) "✅ Completed!" else "⏳ Not started"
                 binding.tvColorsStatus.text = if (progress.colorsCompleted) "✅ Completed!" else "⏳ Not started"
                 binding.tvAnimalsStatus.text = if (progress.animalsCompleted) "✅ Completed!" else "⏳ Not started"
+                binding.tvShapesStatus.text = if (progress.shapesCompleted) "✅ Completed!" else "⏳ Not started"
+                binding.tvMathStatus.text = if (progress.mathCompleted) "✅ Completed!" else "⏳ Not started"
 
                 animateProgressBar(binding.progressBarAlphabet, if (progress.alphabetsCompleted) 100 else 0)
                 animateProgressBar(binding.progressBarNumbers, if (progress.numbersCompleted) 100 else 0)
                 animateProgressBar(binding.progressBarColors, if (progress.colorsCompleted) 100 else 0)
                 animateProgressBar(binding.progressBarAnimals, if (progress.animalsCompleted) 100 else 0)
+                animateProgressBar(binding.progressBarShapes, if (progress.shapesCompleted) 100 else 0)
+                animateProgressBar(binding.progressBarMath, if (progress.mathCompleted) 100 else 0)
+
+                binding.tvTotalStars.text = getString(R.string.total_stars, progress.totalStars)
             } else {
                 Toast.makeText(this, "Could not load progress", Toast.LENGTH_SHORT).show()
             }
@@ -76,10 +88,13 @@ class ProgressActivity : AppCompatActivity() {
                 binding.tvNumbersScore.text = "Numbers Quiz: ${scores.numbersQuiz} / 10"
                 binding.tvAnimalsScore.text = "Animals Quiz: ${scores.animalsQuiz} / 10"
                 binding.tvColorsScore.text = "Colors Quiz: ${scores.colorsQuiz} / 10"
+                binding.tvMathScore.text = "Math Game: ${scores.mathQuiz} / 10"
+                binding.tvDailyChallengeScore.text = "Daily Challenge: ${scores.dailyChallenge} / 5"
             }
         }
     }
 
+    @Deprecated("Use OnBackPressedCallback instead")
     override fun onBackPressed() {
         super.onBackPressed()
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)

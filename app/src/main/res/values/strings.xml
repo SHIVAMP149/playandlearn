@@ -59,4 +59,66 @@
     <string name="encourage_fantastic">Fantastic work! 🎉</string>
     <string name="encourage_wonderful">Wonderful! Almost there! 💪</string>
     <string name="all_done">🎉 You learned them all! Great job! 🏆</string>
+
+    <!-- Shapes Learning -->
+    <string name="shapes">Shapes</string>
+    <string name="shapes_header">🔷 Shapes</string>
+
+    <!-- Math Game -->
+    <string name="math_game">Math Game</string>
+    <string name="math_header">➕ Math Game</string>
+    <string name="math_question_format">What is %1$d %2$s %3$d?</string>
+    <string name="math_score">Score: %1$d</string>
+    <string name="math_streak">🔥 %1$d correct in a row!</string>
+    <string name="math_complete">🎉 Math Challenge Complete!</string>
+    <string name="math_perfect">Perfect Score! You\'re a math wizard! 🧙‍♂️</string>
+    <string name="math_great">Great job! Keep practicing! 🌟</string>
+    <string name="math_good">Good effort! You\'re getting better! 💪</string>
+    <string name="math_try_again">Keep trying! Practice makes perfect! 📚</string>
+
+    <!-- Daily Challenge -->
+    <string name="daily_challenge">Daily Challenge</string>
+    <string name="daily_challenge_header">🌟 Daily Challenge</string>
+    <string name="daily_challenge_desc">Complete today\'s special challenge!</string>
+    <string name="daily_completed">✅ Today\'s challenge completed!</string>
+    <string name="daily_not_completed">🎯 Ready for today\'s challenge?</string>
+    <string name="daily_question_count">Question %1$d of %2$d</string>
+    <string name="daily_reward">🏆 You earned a daily star!</string>
+
+    <!-- Rewards -->
+    <string name="total_stars">⭐ Total Stars: %1$d</string>
+    <string name="achievements">Achievements</string>
+    <string name="badge_first_lesson">📖 First Lesson</string>
+    <string name="badge_quiz_master">🎯 Quiz Master</string>
+    <string name="badge_daily_streak">🔥 Daily Streak</string>
+    <string name="badge_perfect_score">🏆 Perfect Score</string>
+    <string name="badge_explorer">🗺️ Explorer</string>
+
+    <!-- Accessibility -->
+    <string name="cd_back_button">Go back</string>
+    <string name="cd_next_button">Next item</string>
+    <string name="cd_previous_button">Previous item</string>
+    <string name="cd_logout_button">Log out</string>
+    <string name="cd_category_alphabets">Learn alphabets A to Z</string>
+    <string name="cd_category_numbers">Learn numbers 1 to 20</string>
+    <string name="cd_category_colors">Learn colors</string>
+    <string name="cd_category_animals">Learn about animals</string>
+    <string name="cd_category_shapes">Learn about shapes</string>
+    <string name="cd_category_math">Play math games</string>
+    <string name="cd_daily_challenge">Complete daily challenge</string>
+    <string name="cd_quiz_button">Take a quiz</string>
+    <string name="cd_progress_button">View your progress</string>
+    <string name="cd_flashcard">Tap to hear pronunciation</string>
+
+    <!-- Exit Confirmation -->
+    <string name="exit_title">Are you sure? 🤔</string>
+    <string name="exit_message">Do you want to leave the app?</string>
+    <string name="exit_yes">Yes, bye! 👋</string>
+    <string name="exit_no">No, stay! 🎮</string>
+
+    <!-- Quiz Exit Confirmation -->
+    <string name="quiz_exit_title">Leave Quiz? 🤔</string>
+    <string name="quiz_exit_message">Your progress will be lost!</string>
+    <string name="quiz_exit_yes">Leave</string>
+    <string name="quiz_exit_no">Keep Playing!</string>
 </resources>

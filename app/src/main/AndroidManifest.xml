@@ -66,6 +66,21 @@
             android:exported="false"
             android:theme="@style/Theme.PlayAndLearn.NoActionBar" />
 
+        <activity
+            android:name=".ShapesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PlayAndLearn.NoActionBar" />
+
+        <activity
+            android:name=".MathGameActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PlayAndLearn.NoActionBar" />
+
+        <activity
+            android:name=".DailyChallengeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PlayAndLearn.NoActionBar" />
+
     </application>
 
 </manifest>

@@ -6,10 +6,14 @@ import android.os.Handler
 import android.os.Looper
 import android.view.animation.AnimationUtils
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.playandlearn.kids.databinding.ActivityHomeBinding
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class HomeActivity : AppCompatActivity() {
 
@@ -27,6 +31,8 @@ class HomeActivity : AppCompatActivity() {
         binding.tvWelcome.text = "$greeting"
         binding.tvUserName.text = "Hello, $name! 👋"
 
+        loadTotalStars()
+        loadDailyStatus()
         playEntranceAnimations()
 
         binding.cardAlphabets.setOnClickListener {
@@ -61,6 +67,30 @@ class HomeActivity : AppCompatActivity() {
                 overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
             }, 200)
         }
+        binding.cardShapes.setOnClickListener {
+            val bounce = AnimationUtils.loadAnimation(this, R.anim.bounce)
+            it.startAnimation(bounce)
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(Intent(this, ShapesActivity::class.java))
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+            }, 200)
+        }
+        binding.cardMath.setOnClickListener {
+            val bounce = AnimationUtils.loadAnimation(this, R.anim.bounce)
+            it.startAnimation(bounce)
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(Intent(this, MathGameActivity::class.java))
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+            }, 200)
+        }
+        binding.cardDailyChallenge.setOnClickListener {
+            val bounce = AnimationUtils.loadAnimation(this, R.anim.bounce)
+            it.startAnimation(bounce)
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(Intent(this, DailyChallengeActivity::class.java))
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+            }, 200)
+        }
         binding.btnQuiz.setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java))
             overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
@@ -78,12 +108,37 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        loadTotalStars()
+        loadDailyStatus()
+    }
+
     private fun getDailyGreeting(): String {
         val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         return when {
             hour < 12 -> getString(R.string.greeting_morning)
             hour < 17 -> getString(R.string.greeting_afternoon)
             else -> getString(R.string.greeting_evening)
+        }
+    }
+
+    private fun loadTotalStars() {
+        FirebaseHelper.getInstance().getProgress { progress ->
+            if (progress != null) {
+                binding.tvTotalStars.text = "⭐ ${progress.totalStars}"
+            }
+        }
+    }
+
+    private fun loadDailyStatus() {
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        FirebaseHelper.getInstance().getDailyChallengeStatus { completed, lastDate ->
+            if (completed && lastDate == today) {
+                binding.tvDailyStatus.text = getString(R.string.daily_completed)
+            } else {
+                binding.tvDailyStatus.text = getString(R.string.daily_not_completed)
+            }
         }
     }
 
@@ -95,7 +150,12 @@ class HomeActivity : AppCompatActivity() {
         binding.tvWelcome.startAnimation(slideDown)
         binding.tvUserName.startAnimation(fadeIn)
 
-        val cards = listOf(binding.cardAlphabets, binding.cardNumbers, binding.cardColors, binding.cardAnimals)
+        val cards = listOf(
+            binding.cardAlphabets, binding.cardNumbers,
+            binding.cardColors, binding.cardAnimals,
+            binding.cardShapes, binding.cardMath,
+            binding.cardDailyChallenge
+        )
         cards.forEachIndexed { index, card ->
             Handler(Looper.getMainLooper()).postDelayed({
                 val scaleUp = AnimationUtils.loadAnimation(this, R.anim.scale_up)
@@ -106,11 +166,19 @@ class HomeActivity : AppCompatActivity() {
         Handler(Looper.getMainLooper()).postDelayed({
             binding.btnQuiz.startAnimation(slideUp)
             binding.btnProgress.startAnimation(slideUp)
-        }, 700)
+        }, 1100)
     }
 
+    @Deprecated("Use OnBackPressedCallback instead")
     override fun onBackPressed() {
-        super.onBackPressed()
-        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.exit_title))
+            .setMessage(getString(R.string.exit_message))
+            .setPositiveButton(getString(R.string.exit_yes)) { _, _ ->
+                super.onBackPressed()
+            }
+            .setNegativeButton(getString(R.string.exit_no), null)
+            .setCancelable(false)
+            .show()
     }
 }

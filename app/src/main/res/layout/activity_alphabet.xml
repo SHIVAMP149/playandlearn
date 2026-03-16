@@ -20,6 +20,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@drawable/circle_background"
+            android:contentDescription="@string/cd_back_button"
             android:text="←"
             android:textColor="#FFFFFF"
             android:textSize="20sp" />
@@ -89,6 +90,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center"
+            android:contentDescription="@string/cd_flashcard"
             android:foreground="?attr/selectableItemBackground"
             app:cardBackgroundColor="@color/primary_light"
             app:cardCornerRadius="28dp"
